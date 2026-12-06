@@ -1,5 +1,15 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Check-in tamu</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#7A2E3C"><link rel="stylesheet" href="/assets/style.css"></head><body>
-<div id="lg" class="wrap" hidden><h1>Masuk penerima tamu</h1><form id="lf" novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password"><p><button class="p">Masuk</button></p></form></div>
-<div id="ap" class="scan" hidden><section><video id="v" playsinline muted aria-label="Kamera pemindai"></video><canvas id="cv" hidden></canvas><div class="row"><button id="tc">Senter</button><button id="sn">Nada: nyala</button><button id="wk">Tamu dadakan</button><a class="btn" href="/panduan.html">Panduan</a><button id="out">Keluar</button></div><div class="row" id="ssw" hidden><label for="ss" style="margin:0">Sesi bertugas</label><select id="ss"></select></div></section>
-<section><p id="net" class="mut" role="status"></p><p id="cnt" class="mut"></p><h2>Cari nama</h2><div class="row"><input id="q" type="search" aria-label="Cari nama atau instansi" placeholder="Ketik nama, instansi, atau meja" autocomplete="off"></div><div id="rs"></div><p id="off" class="mut" role="status"></p><h2>Riwayat</h2><div id="hs" class="mut">Belum ada.</div></section></div>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Check-in tamu</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0F2422"><link rel="stylesheet" href="/assets/app.css"></head><body class="app scanpage">
+<div id="lg" hidden><div class="box"><h1>Masuk penerima tamu</h1><p class="mut">Gunakan akun yang diberikan koordinator acara.</p><form id="lf" novalidate><div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div><div><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password"></div><button class="p">Masuk</button></form></div></div>
+<div id="ap" class="scanapp" hidden>
+<header class="sc-top"><b>Check-in</b><span id="net" class="netc" role="status"></span><a class="btn" href="/panduan.html">Panduan</a><button id="out">Keluar</button></header>
+<div class="sc-main">
+<section class="sc-cam" aria-label="Kamera pemindai"><video id="v" playsinline muted aria-label="Kamera pemindai"></video><canvas id="cv" hidden></canvas><div class="reticle" aria-hidden="true"></div>
+<div class="camtools"><button id="tc">Senter</button><button id="sn">Nada: nyala</button></div><div class="camhint" id="chint" hidden>Arahkan kamera ke QR tamu</div>
+<div class="camst" id="camst" role="status"><p id="cmsg">Menyalakan kamera…</p><button id="cr" hidden>Aktifkan kamera</button></div></section>
+<section class="sc-panel"><div id="ssw" hidden><label for="ss">Sesi bertugas</label><select id="ss"></select></div>
+<p id="cnt" class="sc-stats"></p>
+<div class="sc-search"><input id="q" type="search" aria-label="Cari nama atau instansi" placeholder="Cari nama, instansi, atau meja" autocomplete="off"><button id="wk">Tamu dadakan</button></div>
+<div id="rs" class="gl"></div><p id="off" role="status"></p>
+<div class="sc-h"><h2>Riwayat perangkat ini</h2></div><div id="hs" class="mut">Belum ada.</div></section>
+</div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/config.js"></script><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script><script src="/assets/core.js"></script><script src="/assets/scan.js"></script></body></html>

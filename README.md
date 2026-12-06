@@ -1,5 +1,5 @@
 # Sistem Undangan Pernikahan Digital dan Check-in Tamu
-Halaman: `/admin.html` (admin), `/scan.html` (usher/admin), `/u/{slug}` (tamu), `/c/{token}` (QR dipindai kamera biasa).
+Halaman: `/admin.html` (admin, menu bercabang: Beranda, Tamu, Acara, Pesan, Petugas, Sistem; alamat seperti `/admin.html#/tamu/daftar`), `/scan.html` (usher/admin), `/u/{slug}` (tamu), `/c/{token}` (QR dipindai kamera biasa).
 ## Setup
 1. Firebase Console: buat proyek, aktifkan Firestore (mode produksi, pakai `firestore.rules` = tolak semua) dan Authentication (Email/Password).
 2. Isi `public/config.js` dengan konfigurasi web app Firebase.
@@ -43,7 +43,7 @@ Teks halaman tamu ada di `public/assets/i18n.js` (kamus `I18N`). Bahasa Inggris 
 - Penyiapan uji: `scripts/seed-demo.js`, `docs/UAT.md`.
 
 ## Tes
-`npm test`: unit, API (Firestore tiruan), dan UI (jsdom). `tests/e2e/` berisi spec Playwright dengan tangkapan layar per kelas layar (`tests/e2e/viewports.js`) yang belum pernah dijalankan.
+`npm test`: unit, API (Firestore tiruan), dan UI (jsdom).
 
 ## Fase 6
 - **Daftar persiapan** di Ringkasan: empat langkah dihitung otomatis (data acara, tamu, undangan terkirim, akun usher) dan empat dicentang manual (QR, uji offline, daftar hadir cadangan, gladi). Tersimpan di acara.
@@ -56,8 +56,8 @@ Teks halaman tamu ada di `public/assets/i18n.js` (kamus `I18N`). Bahasa Inggris 
 - Batas laju halaman tamu kini 240/menit per IP (ubah lewat env `RL_PUBLIC`), karena banyak tamu seluler berbagi IP.
 
 ## Tampilan (revisi desain)
-- Konsep: kertas gading hangat, warna utama anggur tua (`--wine`), emas hanya untuk garis halus dan ornamen. Variabel warna ada di `:root` pada `public/assets/style.css`.
-- Font (di-host sendiri, aksara Latin): Marcellus (judul), Nunito Sans (isi dan antarmuka), Pinyon Script (nama mempelai saja). Berkas ada di `public/assets/fonts/`.
-- Admin memakai sidebar di layar 900 px ke atas; di ponsel menjadi bilah menu di atas. Tombol jarang dipakai di tab Tamu dikelompokkan di menu "Lainnya".
-- Undangan: sampul berbingkai ganda, ornamen daun garis, dan kolom bergaya kertas di layar lebar.
-- PENTING: `serviceAccount.json` tidak boleh ikut di-zip atau di-commit. Ganti kunci lama bila pernah terbagikan.
+- Halaman staf (admin, pemindai, layar sambutan, panduan) memakai `public/assets/app.css`: sidebar hijau tinta, aksi utama hijau zamrud, kuning/merah hanya untuk peringatan. Font Plus Jakarta Sans (di-host sendiri, `public/assets/fonts/`). Variabel warna ada di `:root` pada `app.css`.
+- Halaman tamu (`u.html`, `c.html`, `preview.html`) tetap memakai `style.css` (gading, anggur, emas).
+- Admin dipecah per halaman: `admin.js` (kerangka, menu, Ringkasan, hari-H), `admin-guests.js`, `admin-event.js`, `admin-sys.js`. Tiap halaman Acara menyimpan bagiannya sendiri dan memberi tahu bila ada isian belum disimpan.
+- Tambah tamu: tempel daftar (urutan kolom bebas; nomor WhatsApp, jumlah, dan "Meja A1" dikenali otomatis), unggah Excel/CSV, atau satu per satu.
+- Pemindai: kamera di atas, pencarian dan riwayat di bawah (di layar lebar berdampingan). Bila kamera tidak aktif, tampil tombol "Aktifkan kamera" dan pencarian tetap bisa dipakai.

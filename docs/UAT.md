@@ -16,8 +16,8 @@ Bagian ini belum bisa dikerjakan dari sisi penyusun: butuh proyek Firebase dan p
 - **Sesi**: pos Akad memindai tamu Resepsi. Harus ditolak.
 - **Layar sambutan**: buka /layar.html di monitor, check-in dari ponsel, nama dan meja muncul kurang dari 5 detik.
 - **Pembatas laju**: kirim 100 permintaan/menit ke /api/invitation/... dari satu IP. Ke-91 dan seterusnya mendapat 429, dan hitungan terlihat di koleksi `rl`.
-- **Foto**: usher mengambil foto verifikasi, admin melihatnya lewat Aksi > Lihat foto verifikasi.
-- **Cetak**: Tamu > Cetak daftar hadir, cetak di kertas A4, cek keterbacaan.
+- **Foto**: usher mengambil foto verifikasi, admin melihatnya lewat Tamu > Daftar tamu > Aksi > Lihat foto verifikasi.
+- **Cetak**: Tamu > QR dan cetak, cetak di kertas A4, cek keterbacaan.
 - **Anonimkan**: foto di Storage ikut terhapus.
 
 ## Tambahan fase 6

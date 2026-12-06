@@ -31,10 +31,6 @@ fieldset{border:1px solid var(--l);border-radius:8px;margin:10px 0;padding:4px 1
 table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}th{font-size:.85em;font-weight:600;color:var(--t2);background:transparent}
 tbody tr:hover td{background:rgba(240,230,213,.45)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.row>*{flex:0 0 auto;width:auto}.row input,.row select{flex:1 1 170px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
-.kpi div{padding:16px 18px;background:var(--card);border:1px solid var(--l);border-left:3px solid var(--g);border-radius:8px;color:var(--t2);font-size:.92em}
-.kpi b{display:block;font:700 2rem/1.15 var(--body);font-variant-numeric:tabular-nums;color:var(--wine);margin-bottom:2px}.kpi.big b{font-size:3.2rem}
-.cl{border:1px solid var(--l);background:var(--card);border-radius:8px;padding:10px 16px;margin:14px 0}.cll{list-style:none;padding:0;margin:8px 0}.cll li{padding:8px 0;border-bottom:1px solid var(--l)}
 mark{background:#F6E4B5;color:inherit;padding:0 2px;border-radius:2px}
 /* Modal */
 .ov{position:fixed;inset:0;background:rgba(58,46,42,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
@@ -43,32 +39,6 @@ mark{background:#F6E4B5;color:inherit;padding:0 2px;border-radius:2px}
 .ic{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;animation:pop .2s}.ic.ok{background:var(--ok)}.ic.no{background:var(--no)}
 .sm{width:20px;height:20px;font-size:13px;display:inline-flex;border-radius:50%;color:#fff;align-items:center;justify-content:center;animation:none}
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
-/* ====== Admin: sidebar ====== */
-.adm{min-height:100dvh}
-.side{background:var(--wine2);color:#F6EBDD;display:flex;flex-direction:column;gap:6px;padding:14px 16px}
-.brand{display:block;font:400 1.35rem/1.2 var(--head);color:#fff;padding:6px 4px}.brand small{display:block;font:400 .85rem var(--body);color:#E2CDBB;margin-top:2px;letter-spacing:0}
-.snav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.snav button{background:transparent;border:0;border-radius:8px;color:#F1DFCF;justify-content:flex-start;font-weight:600;padding:0 14px;white-space:nowrap}
-.snav button:hover{background:rgba(255,255,255,.09);border:0}.snav button.on{background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 3px 0 0 var(--g)}
-.side .quit{background:transparent;color:#F1DFCF;border-color:rgba(255,255,255,.28)}.side .quit:hover{background:rgba(255,255,255,.1);border-color:#fff}
-.side .foot{display:flex;flex-direction:column;gap:8px}.side .foot a{color:#E7D3C2;font-size:.9rem}
-.content{padding:18px clamp(16px,3vw,40px) 60px;min-width:0}.content #ph{margin:.2em 0 .6em;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem)}
-.content #ph::after{content:"";display:block;width:56px;height:2px;background:var(--g);margin-top:10px}
-.content #main{max-width:1280px}
-@media(max-width:899px){.adm{display:block}.side{position:sticky;top:0;z-index:20;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 12px;gap:4px 10px}
- .brand{flex:1 1 auto;padding:2px 4px;font-size:1.15rem}.brand small{display:none}.snav{order:3;flex:1 0 100%}.side .foot{order:2;flex-direction:row;align-items:center}.side .foot a{display:none}}
-@media(min-width:900px){.adm{display:grid;grid-template-columns:248px minmax(0,1fr)}
- .side{position:sticky;top:0;height:100dvh;padding:22px 16px;gap:22px;overflow:auto}.snav{flex-direction:column;gap:3px}.snav button{width:100%}.side .foot{margin-top:auto}}
-@media(min-width:1920px){.adm{grid-template-columns:272px minmax(0,1fr)}}
-/* ====== Login ====== */
-#lg.wrap{margin-top:12vh;background:var(--card);border:1px solid var(--l);border-radius:12px;max-width:420px}
-#lg h1{font-size:2rem;margin-top:0}#lg h1::after{content:"";display:block;width:48px;height:2px;background:var(--g);margin-top:10px}
-/* ====== Pemindai ====== */
-.scan{display:grid;gap:14px;max-width:1600px;margin:0 auto;padding:14px}
-.scan>section{background:var(--card);border:1px solid var(--l);border-radius:12px;padding:14px 16px}
-video{width:100%;max-height:55dvh;background:#1d1513;object-fit:cover;border-radius:8px;border:2px solid var(--g)}
-@media(min-width:1024px){.scan{grid-template-columns:1.2fr 1fr}}
-@media(orientation:landscape) and (max-height:500px){.scan{grid-template-columns:1fr 1fr}}
 /* ====== Undangan tamu ====== */
 body.inv{background:#EFE5D4}
 body.inv .wrap{background:var(--paper)}
@@ -82,27 +52,12 @@ body.inv .wrap{background:var(--paper)}
 .gold{border:1px solid var(--g);border-radius:2px}.gold td{border-bottom:1px solid var(--g)}.gold tr:last-child td{border-bottom:0}.hl{background:#F6EBD6}
 section>h3{color:var(--wine)}
 .qr{width:min(260px,45dvh);height:auto;image-rendering:pixelated;background:#fff;padding:10px;border:1px solid var(--g)}
-/* ====== Layar sambutan (monitor besar) ====== */
-body.scr{background:#2A1A1E;color:#F6EBDD;min-height:100dvh}body.scr.nc{cursor:none}body.scr h1,body.scr h2{color:#F6EBDD}body.scr .mut{color:#CDB9A8}body.scr input{color:var(--t)}body.scr label{color:#CDB9A8}
-.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,22vw);grid-template-rows:auto 1fr;min-height:100dvh;gap:0 24px;padding:16px 24px}.sc header{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:space-between}.sc header button{background:transparent;color:#F6EBDD;border-color:#7d6a62}
-.sc main{display:flex;align-items:center;justify-content:center;text-align:center}.sc main h1{font-family:var(--script);font-size:clamp(3rem,9vw,10rem);margin:.1em 0;overflow-wrap:anywhere;color:#FFF3E0}.sc .tbl{font-family:var(--head);font-size:clamp(2rem,5vw,5.5rem);color:#D8B26E;margin:.2em 0}#go,#gq{font-size:clamp(1.1rem,2.2vw,2.4rem)}#idle .orn{font-size:2rem}
-.sc aside{border-left:1px solid #4a3439;padding-left:16px}.sc aside ol{list-style:none;padding:0;margin:0;font-size:clamp(.95rem,1.3vw,1.4rem)}.sc aside li{padding:8px 0;border-bottom:1px solid #3a2a2e}
-@media(max-width:800px){.sc{grid-template-columns:1fr}.sc aside{border:0;padding:0}}
 /* ====== Responsif tabel dan lain-lain ====== */
 @media(max-width:479px){.ov{align-items:flex-end;padding:0}.md{border-radius:12px 12px 0 0}}
 @media(max-width:767px){table.rs,.rs thead,.rs tbody,.rs tr,.rs td{display:block}.rs thead{display:none}.rs tr{border-bottom:1px solid var(--l);padding:10px 0}.rs td{border:0;padding:2px 8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 
-/* Toolbar daftar tamu */
-.filt{align-items:flex-end}.fl{display:flex;flex-direction:column;gap:4px;margin:0;font-size:.85rem;font-weight:600;color:var(--t2);flex:0 1 190px}.fl.wide{flex:1 1 280px}.fl input,.fl select{width:100%}
-details.more{position:relative}details.more>summary{list-style:none;min-height:44px;padding:0 18px;border:1px solid #B9A998;background:var(--card);border-radius:8px;font:600 .95rem/1 var(--body);cursor:pointer;display:inline-flex;align-items:center}
-details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"";margin-left:10px;border:5px solid transparent;border-top-color:var(--t2);border-bottom:0}
-details.more[open]>summary{background:var(--sand);border-color:var(--gt)}
-details.more .menu{position:absolute;z-index:15;top:calc(100% + 6px);left:0;min-width:260px;background:var(--card);border:1px solid var(--l);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 8px 24px rgba(58,46,42,.14)}
-details.more .menu button{justify-content:flex-start;border:0;background:transparent;border-radius:6px;width:100%}details.more .menu button:hover{background:var(--sand)}
 /* Tombol bahasa di undangan */
 body.inv button[aria-label="English"],body.inv button[aria-label="Bahasa Indonesia"]{min-height:36px;min-width:36px;padding:0 10px;font-size:.85rem}
-.fl input,.fl select{flex:0 0 auto}
-.snav button{flex:0 0 auto}
 body.inv .wrap{padding-top:60px}@media(min-width:768px){body.inv .wrap{padding-top:48px}}

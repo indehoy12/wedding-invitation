@@ -23,3 +23,11 @@ async function safe(fn){try{return await fn()}catch(x){const net=x instanceof Ty
 async function copy(text,label){try{await navigator.clipboard.writeText(text);M.ok('Link tersalin',label)}catch{const m=M.open(`<h2 id="mt">Link belum tersalin</h2><p>Browser menolak akses papan klip. Salin dari kolom di bawah ini.</p><input id="cp" readonly value="${M.e(text)}"><div class="acts"><button data-f>Tutup</button></div>`);const i=m.querySelector('#cp');i.focus();i.select();m.querySelector('[data-f]').onclick=()=>M.close()}}
 function dl(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type}));a.download=name;a.click()}
 function qrImg(text){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),s=8,m=4,c=document.createElement('canvas');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);return c.toDataURL('image/png')}
+
+function loginErr(x){const c=(x&&x.code)||'';if(/^ISI/.test((window.FB||{}).apiKey||'')||/api-key|invalid-app|project/.test(c))return 'Konfigurasi Firebase di public/config.js belum diisi atau salah.';
+if(/invalid-credential|user-not-found|wrong-password|invalid-email|invalid-login/.test(c))return 'Email atau kata sandi salah.';
+if(c==='auth/network-request-failed')return 'Tidak ada koneksi. Periksa sinyal, lalu coba lagi.';
+if(c==='auth/too-many-requests')return 'Terlalu banyak percobaan. Tunggu beberapa menit.';
+if(c==='auth/operation-not-allowed')return 'Login Email/Password belum diaktifkan di Firebase Console.';
+return 'Gagal masuk'+(c?' ('+c+')':'')+'.'}
+addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('lf');if(f&&/^ISI/.test((window.FB||{}).apiKey||'')){const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent='✕ public/config.js masih berisi nilai bawaan (ISI_...). Isi dengan konfigurasi web Firebase, lalu deploy ulang.';f.before(p)}});

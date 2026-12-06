@@ -1,7 +1,7 @@
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 firebase.initializeApp(window.FB);const A=firebase.auth(),$=s=>document.querySelector(s),e=M.e;let ADM=false,busy=false,hist=[],stream;
-A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(u){ADM=(await u.getIdTokenResult()).claims.role==='admin';cam();boot()}});
-$('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch{M.fail('Tidak bisa masuk','Email atau kata sandi salah.')}};
+A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(u){ADM=((await api('me').catch(()=>null))||{}).role==='admin';cam();boot()}});
+$('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch(x){M.fail('Tidak bisa masuk',loginErr(x))}};
 $('#out').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());A.signOut()};
 async function cam(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#v');v.srcObject=stream;await v.play();loop()}catch{M.fail('Kamera tidak bisa dipakai','Izinkan akses kamera di pengaturan browser, atau cari nama secara manual.')}}
 $('#tc').onclick=async()=>{try{const t=stream.getVideoTracks()[0];t.__on=!t.__on;await t.applyConstraints({advanced:[{torch:t.__on}]})}catch{M.info('Senter tidak tersedia','Perangkat ini tidak mendukung senter.')}};

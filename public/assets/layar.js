@@ -3,7 +3,7 @@
 firebase.initializeApp(window.FB);const A=firebase.auth(),$=s=>document.querySelector(s);
 let since=null,q=[],showing=false,seen=new Set(),loop=0,fails=0,wl=null;
 A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(!u){clearTimeout(loop);return}await start()});
-$('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch{M.fail('Tidak bisa masuk','Email atau kata sandi salah.')}};
+$('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch(x){M.fail('Tidak bisa masuk',loginErr(x))}};
 $('#out').onclick=()=>A.signOut();
 $('#fs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>M.info('Layar penuh ditolak','Tekan F11 di browser untuk layar penuh.'))};
 async function start(){clearTimeout(loop);try{const r=await api('screen/init');$('#cp').textContent=r.groom+' & '+r.bride;$('#idn').textContent=r.groom+' & '+r.bride;since=r.now;status(true);tick()}catch(x){status(false);loop=setTimeout(start,5e3)}}

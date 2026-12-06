@@ -1,6 +1,76 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Layar sambutan</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0C1B19"><link rel="stylesheet" href="/assets/app.css"></head><body class="app scr">
-<div id="lg" hidden><div class="box"><h1>Masuk layar sambutan</h1><p class="mut">Pakai akun penerima tamu (usher) atau admin.</p><form id="lf" novalidate><div><label for="em">Email</label><input id="em" type="email" autocomplete="username"></div><div><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password"></div><button class="p">Masuk</button></form></div></div>
-<div id="ap" class="sc" hidden><header><span id="cp" class="cp"></span><span id="st" class="mut" role="status"></span><button id="fs">Layar penuh</button><button id="out">Keluar</button></header>
-<main id="stage" aria-live="polite" aria-atomic="true"><div id="idle"><p class="mut">Selamat datang di</p><h1 id="idn"></h1></div><div id="card" hidden><p class="mut">Selamat datang</p><h1 id="gn"></h1><p id="go" class="mut"></p><p id="gt" class="tbl"></p><p id="gq" class="mut"></p></div></main>
-<aside><h2>Baru tiba</h2><ol id="rc"></ol></aside></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="/config.js"></script><script src="/assets/core.js"></script><script src="/assets/layar.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Layar sambutan</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0C1B19" />
+    <link rel="stylesheet" href="/assets/app.css" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  </head>
+  <body class="app scr">
+    <p
+      id="boot"
+      role="status"
+      style="
+        padding: 24px;
+        font:
+          500 16px system-ui,
+          sans-serif;
+        color: #5b6b68;
+      ">
+      Memuat…
+    </p>
+    <div id="lg" hidden>
+      <div class="box">
+        <h1>Masuk layar sambutan</h1>
+        <p class="mut">Pakai akun penerima tamu (usher) atau admin.</p>
+        <form id="lf" novalidate>
+          <div>
+            <label for="em">Email</label
+            ><input id="em" type="email" autocomplete="username" />
+          </div>
+          <div>
+            <label for="pw">Kata sandi</label
+            ><input id="pw" type="password" autocomplete="current-password" />
+          </div>
+          <button class="p">Masuk</button>
+        </form>
+      </div>
+    </div>
+    <div id="ap" class="sc" hidden>
+      <header>
+        <span id="cp" class="cp"></span
+        ><span id="st" class="mut" role="status"></span
+        ><button id="fs">Layar penuh</button><button id="out">Keluar</button>
+      </header>
+      <main id="stage" aria-live="polite" aria-atomic="true">
+        <div id="idle">
+          <p class="mut">Selamat datang di</p>
+          <h1 id="idn"></h1>
+        </div>
+        <div id="card" hidden>
+          <p class="mut">Selamat datang</p>
+          <h1 id="gn"></h1>
+          <p id="go" class="mut"></p>
+          <p id="gt" class="tbl"></p>
+          <p id="gq" class="mut"></p>
+        </div>
+      </main>
+      <aside>
+        <h2>Baru tiba</h2>
+        <ol id="rc"></ol>
+      </aside>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="/config.js"></script>
+    <script src="/assets/core.js"></script>
+    <script src="/assets/layar.js"></script>
+  </body>
+</html>

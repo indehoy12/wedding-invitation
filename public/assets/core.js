@@ -37,3 +37,5 @@ if(c==='auth/too-many-requests')return 'Terlalu banyak percobaan. Tunggu beberap
 if(c==='auth/operation-not-allowed')return 'Login Email/Password belum diaktifkan di Firebase Console.';
 return 'Gagal masuk'+(c?' ('+c+')':'')+'.'}
 addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('lf');if(f&&/^ISI/.test((window.FB||{}).apiKey||'')){const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent='✕ public/config.js masih berisi nilai bawaan (ISI_...). Isi dengan konfigurasi web Firebase, lalu deploy ulang.';f.before(p)}});
+
+(function(){const a=document.getElementById('lg'),b=document.getElementById('ap'),m=document.getElementById('boot');if(!a||!b||!m)return;const o=new MutationObserver(()=>{if(!a.hidden||!b.hidden){m.remove();o.disconnect()}});[a,b].forEach(x=>o.observe(x,{attributes:true,attributeFilter:['hidden']}));setTimeout(()=>{if(m.isConnected)m.textContent='Masih memuat… periksa koneksi internet Anda lalu muat ulang halaman.'},8000)})();

@@ -54,3 +54,10 @@ Teks halaman tamu ada di `public/assets/i18n.js` (kamus `I18N`). Bahasa Inggris 
 - **Pengingat RSVP**: tombol di Tamu membuka WhatsApp bagi tamu yang sudah diundang, bernomor, dan belum menjawab; ditandai agar tidak diulang.
 - **Reset data gladi** (Pengaturan, ketik RESET): menghapus check-in, voucher terpakai, RSVP, ucapan, log, foto check-in, dan tamu dadakan. Daftar tamu, QR, dan pengaturan tetap.
 - Batas laju halaman tamu kini 240/menit per IP (ubah lewat env `RL_PUBLIC`), karena banyak tamu seluler berbagi IP.
+
+## Tampilan (revisi desain)
+- Konsep: kertas gading hangat, warna utama anggur tua (`--wine`), emas hanya untuk garis halus dan ornamen. Variabel warna ada di `:root` pada `public/assets/style.css`.
+- Font (di-host sendiri, aksara Latin): Marcellus (judul), Nunito Sans (isi dan antarmuka), Pinyon Script (nama mempelai saja). Berkas ada di `public/assets/fonts/`.
+- Admin memakai sidebar di layar 900 px ke atas; di ponsel menjadi bilah menu di atas. Tombol jarang dipakai di tab Tamu dikelompokkan di menu "Lainnya".
+- Undangan: sampul berbingkai ganda, ornamen daun garis, dan kolom bergaya kertas di layar lebar.
+- PENTING: `serviceAccount.json` tidak boleh ikut di-zip atau di-commit. Ganti kunci lama bila pernah terbagikan.

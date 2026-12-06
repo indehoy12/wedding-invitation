@@ -1,3 +1,4 @@
+const SPRIG='<svg class="sprig" viewBox="0 0 160 36" width="150" height="34" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18H148"/><path d="M60 18c-4-8-10-10-14-10 2 6 6 10 14 10zM60 18c-4 8-10 10-14 10 2-6 6-10 14-10zM38 18c-4-8-10-10-14-10 2 6 6 10 14 10zM38 18c-4 8-10 10-14 10 2-6 6-10 14-10zM100 18c4-8 10-10 14-10-2 6-6 10-14 10zM100 18c4 8 10 10 14 10-2-6-6-10-14-10zM122 18c4-8 10-10 14-10-2 6-6 10-14 10zM122 18c4 8 10 10 14 10-2-6-6-10-14-10z"/><circle cx="80" cy="18" r="3"/></g></svg>';
 const PV=document.body.dataset.pv==='1';
 if(!PV&&window.FB&&FB.appCheckKey){firebase.initializeApp(FB);firebase.appCheck().activate(FB.appCheckKey,true)}
 const slug=location.pathname.split('/').filter(Boolean).pop(),e=M.e,$=s=>document.querySelector(s);
@@ -6,8 +7,8 @@ if(!PV)(async()=>{try{render(await api('invitation/'+encodeURIComponent(slug)))}
 function ics(ev){const z=d=>new Date(d).toISOString().replace(/[-:]|\.\d+/g,''),s=ev.dt,t=new Date(new Date(s).getTime()+36e5*3);dl(ev.title+'.ics',`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${z(s)}\r\nDTEND:${z(t)}\r\nSUMMARY:${ev.title}\r\nLOCATION:${ev.place||''}\r\nEND:VEVENT\r\nEND:VCALENDAR`,'text/calendar')}
 function render({guest:g,event:v,rsvpOpen}){TZ=v.tz||TZ;const nm=x=>e(x.short),evs=v.events||[];document.title='Undangan '+v.groom.short+' & '+v.bride.short;
 const qrUrl=location.origin+'/c/'+g.token;
-$('#app').outerHTML=`<div class="cover" id="cv"><p class="mut">Undangan Pernikahan</p><h1>${nm(v.groom)} &amp; ${nm(v.bride)}</h1><div class="orn">· ✦ ·</div><p>Kepada Yth.<br><b>${e(g.name)}</b>${g.org?'<br>'+e(g.org):''}</p><button class="p" id="op">Buka Undangan</button></div>
-<main class="wrap center"><p class="mut">${e(v.intro)}</p><h1>${nm(v.groom)} &amp; ${nm(v.bride)}</h1><p id="cd" class="serif" aria-live="off"></p><hr class="line">
+$('#app').outerHTML=`<div class="cover" id="cv">${SPRIG}<p class="mut">Undangan Pernikahan</p><h1 class="names">${nm(v.groom)}<i>&amp;</i>${nm(v.bride)}</h1><div class="for">Kepada Yth.<b>${e(g.name)}</b>${g.org?'<span class="mut">'+e(g.org)+'</span>':''}</div><button class="p" id="op">Buka Undangan</button></div>
+<main class="wrap center">${SPRIG}<p class="mut">${e(v.intro)}</p><h1 class="names">${nm(v.groom)}<i>&amp;</i>${nm(v.bride)}</h1><p id="cd" class="serif" aria-live="off"></p><hr class="line">
 ${v.verse?`<p><i>${e(v.verse)}</i></p><hr class="line">`:''}
 <h2>Mempelai</h2><p><b>${e(v.groom.full)}</b><br>${e(v.groom.child)}<br>${e(v.groom.parents)}</p><p><b>${e(v.bride.full)}</b><br>${e(v.bride.child)}<br>${e(v.bride.parents)}</p><hr class="line">
 <h2>Rangkaian Acara</h2>${evs.map((x,i)=>`<section><h3>${e(x.title)}</h3><p>${e(fmt(x.dt))}<br>${e(x.place)}</p><p>${x.map?`<a class="btn" href="${e(x.map)}" rel="noopener">Buka peta</a> `:''}<button data-ics="${i}">Tambah ke kalender</button></p></section>`).join('')}

@@ -25,12 +25,12 @@ const route=()=>{const h=location.hash.replace(/^#\/?/,'');return PAGES[h]?h:'be
 const open_={};// kelompok menu yang dibuka manual
 
 const bump=()=>{clearTimeout(idle);idle=setTimeout(()=>{A.signOut();M.info('Sesi berakhir','Masuk lagi untuk melanjutkan.')},288e5)};['click','keydown'].forEach(x=>addEventListener(x,bump));
-A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(!u)return;const me=await api('me').catch(()=>null);if(!me||me.role!=='admin'){await A.signOut();return M.fail('Akses ditolak','Halaman ini khusus admin. Gunakan halaman penerima tamu.')}bump();await load();if(!location.hash)history.replaceState(null,'','#/'+route());render(route())});
+A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(!u)return;$('#main').innerHTML='<p class="mut" role="status">Memuat data…</p>';let bt=null;try{bt=await api('boot')}catch(x){if(x instanceof TypeError){return M.fail('Tidak ada koneksi','Periksa sinyal, lalu muat ulang halaman.')}}if(!bt||!bt.me||bt.me.role!=='admin'){await A.signOut();return M.fail('Akses ditolak','Halaman ini khusus admin. Gunakan halaman penerima tamu.')}S.g=bt.guests;S.ev=bt.event;bump();if(!location.hash)history.replaceState(null,'','#/'+route());render(route())});
 $('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch(x){M.fail('Tidak bisa masuk',loginErr(x))}};$('#out').onclick=()=>A.signOut();
 const nav=v=>{document.body.classList.toggle('nav-open',v);$('#scrim').hidden=!v;$('#mn').setAttribute('aria-expanded',v)};$('#mn').onclick=()=>nav(!document.body.classList.contains('nav-open'));$('#scrim').onclick=()=>nav(false);
 addEventListener('keydown',ev=>{if(ev.key==='Escape')nav(false)});
 
-async function load(){await safe(async()=>{const[g,v]=await Promise.all([api('guests'),api('event')]);S.g=g.guests;S.ev=v})}
+async function load(){await safe(async()=>{const b=await api('boot');S.g=b.guests;S.ev=b.event})}
 // Pindah halaman. Bila ada isian belum disimpan, tanyakan dulu (juga untuk tombol Kembali browser).
 addEventListener('hashchange',async()=>{if(ign){ign--;return}const r=route();if(r===CUR)return;
  if(DIRTY){ign++;location.hash='#/'+CUR;if(!await M.confirm('Perubahan belum disimpan','Halaman ini punya isian yang belum disimpan. Tinggalkan halaman?','Tinggalkan halaman',true))return;DIRTY=false;location.hash='#/'+r;return}
@@ -62,11 +62,11 @@ const saveEv=async d=>{const r=await safe(()=>api('event','POST',d));if(r){Objec
 const empty=(t,x)=>`<div class="empty"><b>${e(t)}</b>${e(x||'')}</div>`;
 
 // ---- Persiapan acara (dipakai Ringkasan dan penanda di menu)
-async function prep(){const[s,st]=await Promise.all([safe(()=>api('stats')),api('staff').catch(()=>({staff:[]}))]);if(!s)return null;const ev=S.ev,ck=ev.checklist||{};
+async function prep(){const[s,st]=await Promise.all([safe(()=>api('stats')),(STC&&Date.now()-STC.t<6e4?Promise.resolve(STC.v):api('staff').then(v=>(STC={t:Date.now(),v},v)).catch(()=>({staff:[]})))]);if(!s)return null;const ev=S.ev,ck=ev.checklist||{};
  const items=[['Data acara diisi (mempelai, tanggal, tempat)',!!(ev.groom.full&&ev.bride.full&&(ev.events||[]).length),'acara/mempelai','Buka Mempelai'],['Daftar tamu diimpor',s.total>0,'tamu/tambah','Tambah tamu'],['Semua undangan sudah dikirim'+(s.belumKirim?' ('+s.belumKirim+' belum)':''),s.total>0&&s.belumKirim===0,'tamu/kirim','Kirim undangan'],['Akun penerima tamu (usher) dibuat',st.staff.some(x=>x.role==='usher'&&x.active),'petugas/akun','Buat akun']],
  man=[['qr','QR dicetak atau dibagikan ke tamu'],['offline','Pemindai diuji offline di perangkat usher'],['cadangan','Daftar hadir cadangan dicetak'],['gladi','Gladi selesai dan data uji sudah direset']];
  PREP={s,st,items,man,ck,done:items.filter(x=>x[1]).length+man.filter(x=>ck[x[0]]).length,tot:items.length+man.length};drawNav();return PREP}
-const updSide=()=>prep().catch(()=>{});
+let STC=null;const updSide=()=>{STC=null;return prep().catch(()=>{})};
 
 const lastRows=s=>s.last.length?`<div class="tw"><table class="rs"><tbody>${s.last.map(c=>`<tr><td class="nw">${tm(c.t)}</td><td><b>${e(c.name)}</b></td><td>${e(c.type)} ${c.n||''}</td><td class="mut">${e(c.by)}</td></tr>`).join('')}</tbody></table></div>`:`<div class="tw">${empty('Belum ada check-in','Tamu yang masuk akan muncul di sini.')}</div>`;
 const belum=s=>`<h2>RSVP hadir tetapi belum datang (${s.belumDatang.length})</h2><p>${s.belumDatang.map(e).join(', ')||'-'}</p>`;

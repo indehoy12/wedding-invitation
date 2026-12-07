@@ -39,3 +39,7 @@ return 'Gagal masuk'+(c?' ('+c+')':'')+'.'}
 addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('lf');if(f&&/^ISI/.test((window.FB||{}).apiKey||'')){const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent='✕ public/config.js masih berisi nilai bawaan (ISI_...). Isi dengan konfigurasi web Firebase, lalu deploy ulang.';f.before(p)}});
 
 (function(){const a=document.getElementById('lg'),b=document.getElementById('ap'),m=document.getElementById('boot');if(!a||!b||!m)return;const o=new MutationObserver(()=>{if(!a.hidden||!b.hidden){m.remove();o.disconnect()}});[a,b].forEach(x=>o.observe(x,{attributes:true,attributeFilter:['hidden']}));setTimeout(()=>{if(m.isConnected)m.textContent='Masih memuat… periksa koneksi internet Anda lalu muat ulang halaman.'},8000)})();
+
+// Pustaka berat dimuat hanya saat dipakai (Excel, ZIP, PDF), agar halaman admin cepat terbuka.
+const LIBS={xlsx:['XLSX','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],jszip:['JSZip','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],jspdf:['jspdf','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']},LP={};
+const lib=n=>{const[g,u]=LIBS[n];if(window[g])return Promise.resolve();return LP[n]||(LP[n]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete LP[n];no(new TypeError('offline'))};document.head.appendChild(s)}))};

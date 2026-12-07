@@ -61,3 +61,10 @@ Teks halaman tamu ada di `public/assets/i18n.js` (kamus `I18N`). Bahasa Inggris 
 - Admin dipecah per halaman: `admin.js` (kerangka, menu, Ringkasan, hari-H), `admin-guests.js`, `admin-event.js`, `admin-sys.js`. Tiap halaman Acara menyimpan bagiannya sendiri dan memberi tahu bila ada isian belum disimpan.
 - Tambah tamu: tempel daftar (urutan kolom bebas; nomor WhatsApp, jumlah, dan "Meja A1" dikenali otomatis), unggah Excel/CSV, atau satu per satu.
 - Pemindai: kamera di atas, pencarian dan riwayat di bawah (di layar lebar berdampingan). Bila kamera tidak aktif, tampil tombol "Aktifkan kamera" dan pencarian tetap bisa dipakai.
+
+## Kecepatan (revisi)
+- Halaman admin tampil dari data sesi (sessionStorage) lebih dulu lalu diperbarui di belakang layar; saat belum ada data tampil kerangka pemuatan, bukan teks "Memuat" yang diam.
+- Excel, ZIP, dan PDF (xlsx, jszip, jspdf) dimuat hanya saat tombolnya dipakai (`lib()` di `core.js`); Excel dimuat diam-diam 5 detik setelah halaman siap.
+- `stats` memakai kueri agregasi Firestore (hitung/jumlah), bukan membaca semua dokumen tamu tiap 10 detik. Bila agregasi gagal, otomatis memakai cara lama dan mencatat "stats agregasi gagal" di log fungsi Netlify.
+- `sw.js` hanya menangani halaman pemindai dan berkas offlinenya; admin, undangan, dan skrip Google tidak lagi lewat service worker (sumber galat CSP di konsol). CSP kini mengizinkan `apis.google.com` yang dipakai Firebase Auth.
+- Catatan kuota: `boot` (daftar tamu) masih membaca semua dokumen tamu setiap halaman admin dibuka atau dimuat ulang. Untuk 1.000 tamu itu 1.000 baca per muat; paket gratis Firebase (Spark) dibatasi 50.000 baca per hari.

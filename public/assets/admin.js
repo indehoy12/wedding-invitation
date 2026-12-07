@@ -25,12 +25,22 @@ const route=()=>{const h=location.hash.replace(/^#\/?/,'');return PAGES[h]?h:'be
 const open_={};// kelompok menu yang dibuka manual
 
 const bump=()=>{clearTimeout(idle);idle=setTimeout(()=>{A.signOut();M.info('Sesi berakhir','Masuk lagi untuk melanjutkan.')},288e5)};['click','keydown'].forEach(x=>addEventListener(x,bump));
-A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(!u)return;$('#main').innerHTML='<p class="mut" role="status">Memuat data…</p>';let bt=null;try{bt=await api('boot')}catch(x){if(x instanceof TypeError){return M.fail('Tidak ada koneksi','Periksa sinyal, lalu muat ulang halaman.')}}if(!bt||!bt.me||bt.me.role!=='admin'){await A.signOut();return M.fail('Akses ditolak','Halaman ini khusus admin. Gunakan halaman penerima tamu.')}S.g=bt.guests;S.ev=bt.event;bump();if(!location.hash)history.replaceState(null,'','#/'+route());render(route())});
+const SKEL='<div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="sr" role="status">Memuat data…</p>',BK='ud_boot';
+const cacheBoot=(u,bt)=>{try{sessionStorage.setItem(BK,JSON.stringify({uid:u,guests:bt.guests,event:bt.event}))}catch{}};
+A.onAuthStateChanged(async u=>{$('#lg').hidden=!!u;$('#ap').hidden=!u;if(!u){try{sessionStorage.removeItem(BK)}catch{}return}
+ // Stale-while-revalidate: bila ada data sesi ini, langsung tampilkan, lalu perbarui dari server di belakang layar.
+ let cached=null;try{cached=JSON.parse(sessionStorage.getItem(BK)||'null')}catch{}if(cached&&cached.uid!==u.uid)cached=null;
+ if(cached){S.g=cached.guests;S.ev=cached.event;bump();if(!location.hash)history.replaceState(null,'','#/'+route());render(route())}else $('#main').innerHTML=SKEL;
+ let bt=null;try{bt=await api('boot')}catch(x){if(x instanceof TypeError){if(cached)return M.toast('Tidak ada koneksi. Menampilkan data terakhir.','no');return M.fail('Tidak ada koneksi','Periksa sinyal, lalu muat ulang halaman.')}}
+ if(!bt||!bt.me||bt.me.role!=='admin'){try{sessionStorage.removeItem(BK)}catch{}await A.signOut();return M.fail('Akses ditolak','Halaman ini khusus admin. Gunakan halaman penerima tamu.')}
+ S.g=bt.guests;S.ev=bt.event;cacheBoot(u.uid,bt);bump();
+ if(cached){if(!DIRTY&&!document.querySelector('.ov'))render(CUR||route())}else{if(!location.hash)history.replaceState(null,'','#/'+route());render(route())}
+ setTimeout(()=>lib('xlsx').catch(()=>0),5e3)});
 $('#lf').onsubmit=async ev=>{ev.preventDefault();try{await A.signInWithEmailAndPassword($('#em').value,$('#pw').value)}catch(x){M.fail('Tidak bisa masuk',loginErr(x))}};$('#out').onclick=()=>A.signOut();
 const nav=v=>{document.body.classList.toggle('nav-open',v);$('#scrim').hidden=!v;$('#mn').setAttribute('aria-expanded',v)};$('#mn').onclick=()=>nav(!document.body.classList.contains('nav-open'));$('#scrim').onclick=()=>nav(false);
 addEventListener('keydown',ev=>{if(ev.key==='Escape')nav(false)});
 
-async function load(){await safe(async()=>{const b=await api('boot');S.g=b.guests;S.ev=b.event})}
+async function load(){await safe(async()=>{const b=await api('boot');S.g=b.guests;S.ev=b.event;const u=A.currentUser;if(u)cacheBoot(u.uid,b)})}
 // Pindah halaman. Bila ada isian belum disimpan, tanyakan dulu (juga untuk tombol Kembali browser).
 addEventListener('hashchange',async()=>{if(ign){ign--;return}const r=route();if(r===CUR)return;
  if(DIRTY){ign++;location.hash='#/'+CUR;if(!await M.confirm('Perubahan belum disimpan','Halaman ini punya isian yang belum disimpan. Tinggalkan halaman?','Tinggalkan halaman',true))return;DIRTY=false;location.hash='#/'+r;return}

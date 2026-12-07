@@ -91,3 +91,17 @@ t('reset gladi: hapus log/ucapan/check-in dan tamu dadakan, tamu asli kembali be
 await call('POST','checkin/walkin',{name:'Dadakan Gladi',n:1},U1);a.equal((await call('POST','reset',null,U1)).s,403);
 const r=await call('POST','reset',null,ADM);a.equal(r.s,200);a.ok(r.b.walkin>=1);const gs=(await call('GET','guests',null,ADM)).b.guests;a.ok(!gs.some(g=>g.walkin));const g=gs.find(x=>x.id===id);a.equal(g.att,0);a.deepEqual(g.vused,{});a.equal(g.sent,'belum');
 const rows=(await call('POST','audit',{},ADM)).b.rows;a.ok(rows.some(x=>x.action==='reset-gladi'));a.ok(!rows.some(x=>x.action==='masuk'))});
+
+t('statistik cepat (agregasi) sama dengan hitungan manual dari daftar tamu',async()=>{
+ const ids=[];for(let i=0;i<5;i++)ids.push(await mkG({name:'Stat '+i,qty:1+i%3,voucher:'Souvenir'}));
+ const sl=async id=>(await guest(id)).slug;
+ await call('POST','invitation/'+await sl(ids[0])+'/rsvp',{status:'hadir',count:1});
+ await call('POST','invitation/'+await sl(ids[1])+'/rsvp',{status:'hadir',count:1});
+ await call('POST','invitation/'+await sl(ids[2])+'/rsvp',{status:'tidak'});
+ await call('POST','checkin/confirm',{id:ids[0],n:1,opId:'stat-a'},U1);
+ await call('POST','voucher/redeem',{id:ids[0],type:'Souvenir'},U1);
+ const s=(await call('POST','stats',null,ADM)).b,gs=(await call('GET','guests',null,ADM)).b.guests,c=f=>gs.filter(f).length;
+ a.equal(s.total,gs.length);a.equal(s.orang,gs.reduce((x,g)=>x+g.qty,0));a.equal(s.hadir,c(g=>g.att>0));a.equal(s.masuk,gs.reduce((x,g)=>x+(g.att||0),0));
+ a.equal(s.rsvpHadir,c(g=>g.rsvp&&g.rsvp.s==='hadir'));a.equal(s.rsvpTidak,c(g=>g.rsvp&&g.rsvp.s==='tidak'));a.equal(s.rsvpBelum,c(g=>!g.rsvp));
+ a.equal(s.belumKirim,c(g=>g.sent==='belum'));a.equal(s.dibuka,c(g=>g.sent==='dibuka'));a.equal(s.voucher,gs.reduce((x,g)=>x+Object.keys(g.vused||{}).length,0));
+ a.deepEqual([...s.belumDatang].sort(),gs.filter(g=>g.rsvp&&g.rsvp.s==='hadir'&&!g.att).map(g=>g.name).sort())});

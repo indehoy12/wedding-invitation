@@ -188,3 +188,9 @@ body.scr h1,body.scr h2{color:#fff}body.scr .mut{color:#9DB5AF}body.scr #lg .box
 .doc{max-width:760px;margin:0 auto;padding:24px 20px 60px}.doc h1{margin:.4em 0 .2em}.doc h2{margin:1.8em 0 .5em;font-size:1.2rem}.doc ol,.doc ul{padding-left:1.3em}.doc li{margin:.35em 0}
 .doc .tw{margin:12px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Kerangka pemuatan: terlihat langsung, tanpa teks "Memuat" yang diam */
+.skel{display:grid;gap:12px;max-width:760px}.skel i{display:block;height:56px;border-radius:12px;background:linear-gradient(90deg,#e7ece9 25%,#f3f6f4 50%,#e7ece9 75%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+.skel i:first-child{height:84px}@keyframes skel{from{background-position:200% 0}to{background-position:-200% 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.skel i{animation:none}}
